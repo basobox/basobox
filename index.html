@@ -1,84 +1,823 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta content="IE=edge" http-equiv="X-UA-Compatible">
-  <meta content="width=device-width,initial-scale=1" name="viewport">
-  <meta content="description" name="description">
-  <meta name="google" content="notranslate" />
-  <meta content="Mashup templates have been developped by Orson.io team" name="author">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Basobox — Digital Designer & Creative Technologist" />
+  <title>Basobox</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-icon-180x180.png" />
+  <link rel="icon" href="./assets/basobox.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <style>
+    /* ==========================================================================
+       1. Site Frame Borders & Monochrome Base
 
-  <!-- Disable tap highlight on IE -->
-  <meta name="msapplication-tap-highlight" content="no">
-  
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-icon-180x180.png">
-  <link href="./assets/basobox.ico" rel="icon">
+       reff : nawafi.suren@gmail.com aimode-google : https://share.google/aimode/vV5LtgzSYNeLvxK5i
 
-  <title>basobox</title>  
+       ========================================================================== */
+    :root {
+      --frame-size: 10px;
+      --bg-hero: #000000;
+      --text-hero: #ffffff;
+      --text-muted: #a1a1aa;
+      --nav-bg-mobile: rgba(8, 8, 10, 0.96);
+    }
 
-<link href="./main.3f6952e4.css" rel="stylesheet"></head>
+    html[data-theme="light"] {
+      --bg-hero: #0a0a0c;
+      --text-hero: #ffffff;
+      --text-muted: #d4d4d8;
+    }
 
+    body.minimal {
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      overflow-x: hidden;
+    }
+
+    #site-border-left,
+    #site-border-right,
+    #site-border-top,
+    #site-border-bottom {
+      background: #ffffff;
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    #site-border-left,
+    #site-border-right {
+      top: 0;
+      bottom: 0;
+      width: var(--frame-size);
+    }
+    #site-border-left { left: 0; }
+    #site-border-right { right: 0; }
+
+    #site-border-top,
+    #site-border-bottom {
+      left: 0;
+      right: 0;
+      height: var(--frame-size);
+    }
+    #site-border-top { top: 0; }
+    #site-border-bottom { bottom: 0; }
+
+    /* ==========================================================================
+       2. Improved MENU / Navbar UI & UX (Desktop + Mobile)
+       ========================================================================== */
+    .basobox-header {
+      position: fixed;
+      top: var(--frame-size);
+      left: var(--frame-size);
+      right: var(--frame-size);
+      z-index: 1000;
+      padding: 18px 28px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+      transition: background 0.3s ease;
+    }
+
+    .basobox-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .basobox-brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+
+    .basobox-brand-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #ffffff;
+      display: inline-block;
+    }
+
+    .basobox-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .basobox-menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .basobox-menu-list li {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .basobox-menu-list li + li::before {
+      content: "|";
+      color: rgba(255, 255, 255, 0.28);
+      margin-right: 6px;
+      font-size: 12px;
+    }
+
+    .basobox-menu-list a {
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      padding: 8px 12px;
+      border-radius: 2px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      position: relative;
+    }
+
+    .basobox-menu-list a:hover,
+    .basobox-menu-list a:focus-visible {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .basobox-menu-list a.active {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .basobox-menu-list a.active::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 3px;
+      height: 1.5px;
+      background-color: #ffffff;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
+    }
+
+    html[data-theme="dark"] .theme-toggle-btn .icon-moon,
+    html[data-theme="light"] .theme-toggle-btn .icon-sun {
+      display: none;
+    }
+
+    /* Mobile Menu Toggle Button */
+    .basobox-menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .basobox-burger-lines {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3.5px;
+      width: 15px;
+    }
+
+    .basobox-burger-lines span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: #ffffff;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .basobox-menu-toggle[aria-expanded="true"] .basobox-burger-lines span:nth-child(1) {
+      transform: translateY(5px) rotate(45deg);
+    }
+    .basobox-menu-toggle[aria-expanded="true"] .basobox-burger-lines span:nth-child(2) {
+      opacity: 0;
+    }
+    .basobox-menu-toggle[aria-expanded="true"] .basobox-burger-lines span:nth-child(3) {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    @media (max-width: 820px) {
+      .basobox-header {
+        padding: 14px 18px;
+      }
+
+      .basobox-menu-toggle {
+        display: inline-flex;
+      }
+
+      .basobox-menu-drawer {
+        position: fixed;
+        top: calc(var(--frame-size) + 64px);
+        left: calc(var(--frame-size) + 14px);
+        right: calc(var(--frame-size) + 14px);
+        background: var(--nav-bg-mobile);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 16px;
+        border-radius: 4px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+      }
+
+      .basobox-menu-drawer.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .basobox-menu-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+
+      .basobox-menu-list li + li::before {
+        display: none;
+      }
+
+      .basobox-menu-list a {
+        display: block;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .basobox-menu-list li:last-child a {
+        border-bottom: none;
+      }
+
+      .basobox-menu-list a.active::after {
+        left: 14px;
+        right: auto;
+        width: 28px;
+      }
+    }
+
+    /* ==========================================================================
+       3. Hero Stage & Monochrome Rotating Rings Behind Astronaut Chair
+       ========================================================================== */
+    .basobox-hero-bw {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: #000000 !important;
+      background-image: radial-gradient(circle at 50% 54%, #141416 0%, #050506 58%, #000000 100%) !important;
+    }
+
+    .basobox-hero-bw .hero-space-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 54%, rgba(255, 255, 255, 0.08) 0%, transparent 52%);
+      pointer-events: none;
+    }
+
+    .basobox-hero-bw .hero-stars {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 16%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 26% 22%, rgba(212, 212, 216, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 42% 11%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1px 1px at 64% 19%, rgba(228, 228, 231, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 81% 14%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1px 1px at 90% 26%, rgba(161, 161, 170, 0.65), transparent),
+        radial-gradient(1px 1px at 19% 29%, rgba(255, 255, 255, 0.55), transparent);
+      animation: basoboxTwinklePulse 6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .basobox-hero-bw .rings-behind-chair {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(86vw, 760px);
+      height: min(86vw, 760px);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .basobox-hero-bw .hero-rings-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .basobox-hero-bw .ring-spin {
+      transform-origin: 500px 500px;
+      will-change: transform;
+    }
+
+    .basobox-hero-bw .ring-line-1 { animation: basoboxSpinCW 54s linear infinite; }
+    .basobox-hero-bw .ring-binary-outer { animation: basoboxSpinCCW 38s linear infinite; }
+    .basobox-hero-bw .ring-line-2 { animation: basoboxSpinCW 32s linear infinite; }
+    .basobox-hero-bw .ring-binary-inner { animation: basoboxSpinCCW 26s linear infinite; }
+
+    .basobox-hero-bw .binary-text-outer {
+      fill: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 3.2px;
+      opacity: 0.85;
+    }
+
+    .basobox-hero-bw .binary-text-inner {
+      fill: #a1a1aa;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      opacity: 0.8;
+    }
+
+.basobox-hero-bw .chair-foreground-layer {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: clamp(880px, calc(576px + 54.46vw), 1360px) !important;
+  max-width: none !important;
+  transition: none !important; /* Mencegah efek lompat/delay saat browser digeser */
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.basobox-hero-bw .chair-astronaut-img {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  transition: none !important; /* Mencegah transisi bawaan style.css pada tag img */
+  display: block;
+  filter: grayscale(100%) contrast(1.06) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.95));
+  animation: basoboxSubtleBreath 8s ease-in-out infinite alternate;
+}
+
+
+    /* ==========================================================================
+       4. Improved "Hello, I'm Basobox / Digital Designer / Working as a Freelance" UI/UX
+       ========================================================================== */
+    .basobox-hero-bw .hero-ui-layer {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 110px 38px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    .basobox-hero-card {
+      max-width: 680px;
+      margin-top: clamp(18px, 6vh, 64px);
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 100%);
+      border-left: 2px solid #ffffff;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .basobox-hero-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      margin-bottom: 10px;
+    }
+
+    .basobox-hero-title {
+      margin: 0;
+      font-size: clamp(1.75rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
+    }
+
+    .basobox-hero-greeting {
+      display: block;
+      font-weight: 400;
+      font-size: 0.68em;
+      color: #d4d4d8;
+      margin-bottom: 4px;
+    }
+
+    /* Hide raw source strings so they never dump all together on screen */
+    #typed-strings {
+      display: none !important;
+    }
+
+    .basobox-typed-line {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.25em;
+      color: #ffffff;
+    }
+
+    .basobox-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.92em;
+      background-color: #ffffff;
+      margin-left: 6px;
+      animation: basoboxBlinkCursor 0.85s steps(1) infinite;
+    }
+
+    .basobox-hero-sub {
+      margin: 14px 0 0;
+      font-size: clamp(12px, 1.3vw, 13.5px);
+      line-height: 1.65;
+      color: #a1a1aa;
+      max-width: 500px;
+    }
+
+    /* TAMBAHKAN BLOK INI UNTUK TAMPILAN DESKTOP */
+    @media (min-width: 821px) {
+      .basobox-hero-card {
+        width: 100%;
+        max-width: 880px; /* Melebarkan area teks di desktop */
+
+      }
+
+      .basobox-typed-line {
+        white-space: nowrap; /* Mencegah "Working as a Freelance" turun baris */
+      }
+    }
+
+
+    @media (max-width: 640px) {
+        .basobox-hero-bw .hero-ui-layer {
+          padding: 96px 18px 28px;
+        }
+
+        .basobox-hero-card {
+          padding: 16px 18px;
+        }
+
+        .basobox-hero-bw .rings-behind-chair {
+          top: 52%;
+          width: 96vw;
+          height: 96vw;
+        }
+
+.basobox-hero-bw .chair-foreground-layer {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  /* Ubah angka pertama (880px) sebagai batas minimal agar tidak terlalu kecil */
+  width: clamp(880px, calc(576px + 54.46vw), 1360px) !important;
+  max-width: none !important;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+
+        .basobox-hero-bw .chair-astronaut-img {
+          width: 100% !important;
+          max-width: none !important;
+          height: auto !important;
+          display: block;
+          filter: grayscale(100%) contrast(1.06) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.95));
+          animation: basoboxSubtleBreath 8s ease-in-out infinite alternate;
+        }
+
+
+
+    }
+
+    @keyframes basoboxSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes basoboxSpinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes basoboxSubtleBreath {
+      from { transform: scale(1); }
+      to { transform: scale(1.012); }
+    }
+
+    @keyframes basoboxTwinklePulse {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+
+    @keyframes basoboxBlinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .basobox-hero-bw .ring-line-1,
+      .basobox-hero-bw .ring-binary-outer,
+      .basobox-hero-bw .ring-line-2,
+      .basobox-hero-bw .ring-binary-inner,
+      .basobox-hero-bw .chair-astronaut-img,
+      .basobox-hero-bw .hero-stars,
+      .basobox-cursor {
+        animation: none;
+      }
+    }
+  </style>
+</head>
 <body class="minimal">
-<div id="site-border-left"></div>
-<div id="site-border-right"></div>
-<div id="site-border-top"></div>
-<div id="site-border-bottom"></div>
-<!-- Add your content of header -->
-<header>
-  <nav class="navbar  navbar-fixed-top navbar-inverse">
-    <div class="container">
-        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
+  <!-- Frame Borders -->
+  <div id="site-border-left"></div>
+  <div id="site-border-right"></div>
+  <div id="site-border-top"></div>
+  <div id="site-border-bottom"></div>
+
+  <!-- Clean, Responsive MENU Header -->
+  <header class="basobox-header">
+    <nav class="basobox-nav-inner" aria-label="Primary Navigation">
+      <a href="./index.html" class="basobox-brand">
+        <span class="basobox-brand-dot" aria-hidden="true"></span>
+        <span>BASOBOX</span>
+      </a>
+
+      <div class="basobox-nav-actions">
+        <div class="basobox-menu-drawer" id="basobox-menu-drawer">
+          <ul class="basobox-menu-list">
+            <li><a href="./index.html" class="active">01 : Home</a></li>
+            <li><a href="./works.html">02 : Works</a></li>
+            <li><a href="./about.html">03 : About me</a></li>
+            <li><a href="./contact.html">04 : Contact</a></li>
+          </ul>
+        </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light/dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
 
-      <div class="collapse navbar-collapse" id="navbar-collapse">
-        <ul class="nav navbar-nav ">
-          <li><a href="./index.html" title="">01 : Home</a></li>
-          <li><a href="./works.html" title="">02 : Works</a></li>
-          <li><a href="./about.html" title="">03 : About me</a></li>
-          <li><a href="./contact.html" title="">04 : Contact</a></li>
-          <li><a href="./components.html" title="">05 : Components</a></li>
-        </ul>
+        <button
+          type="button"
+          class="basobox-menu-toggle"
+          id="basobox-menu-toggle"
+          aria-expanded="false"
+          aria-controls="basobox-menu-drawer"
+          aria-label="Toggle Menu"
+        >
+          <span class="basobox-burger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span>MENU</span>
+        </button>
+      </div>
+    </nav>
+  </header>
 
+  <!-- Hero Section with Monochrome Rotating Rings Behind Astronaut Chair -->
+  <main class="hero-full-container background-image-container white-text-container basobox-hero-bw">
+    <!-- Layer 1: Monochrome Space & Stars -->
+    <div class="hero-space-bg" aria-hidden="true"></div>
+    <div class="hero-stars" aria-hidden="true"></div>
 
-      </div> 
+    <!-- Layer 2: Rotating B&W Binary & Line Rings Behind Chair -->
+    <div class="rings-behind-chair" aria-hidden="true">
+      <svg class="hero-rings-svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+        <defs>
+          <path id="binaryPathOuter" d="M 500, 500 m -395, 0 a 395,395 0 1,1 790,0 a 395,395 0 1,1 -790,0" />
+          <path id="binaryPathInner" d="M 500, 500 m -310, 0 a 310,310 0 1,1 620,0 a 310,310 0 1,1 -620,0" />
+          <radialGradient id="ringGlowBW" cx="50%" cy="50%" r="50%">
+            <stop offset="48%" stop-color="#ffffff" stop-opacity="0.14" />
+            <stop offset="80%" stop-color="#d4d4d8" stop-opacity="0.04" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="500" cy="500" r="445" fill="url(#ringGlowBW)" />
+
+        <g class="ring-spin ring-line-1">
+          <circle cx="500" cy="500" r="452" fill="none" stroke="rgba(255, 255, 255, 0.36)" stroke-width="1.5" stroke-dasharray="150 36 14 36" />
+          <circle cx="500" cy="500" r="438" fill="none" stroke="rgba(212, 212, 216, 0.30)" stroke-width="1" stroke-dasharray="3 14" />
+        </g>
+
+        <g class="ring-spin ring-binary-outer">
+          <text class="binary-text-outer">
+            <textPath href="#binaryPathOuter" startOffset="0%">
+              01000010 01000001 01010011 01001111 01000010 01001111 01011000 00100000 10110100 01101001 11001010 01010110 10011010 01100101 01010011 01001111 01000010 01001111 01011000 00100000 10110100 01101001 11001010 01010110 10011010 01100101
+            </textPath>
+          </text>
+        </g>
+
+        <g class="ring-spin ring-line-2">
+          <circle cx="500" cy="500" r="354" fill="none" stroke="rgba(255, 255, 255, 0.58)" stroke-width="2" stroke-dasharray="220 45 60 45" />
+          <circle cx="500" cy="500" r="343" fill="none" stroke="rgba(161, 161, 170, 0.28)" stroke-width="1" />
+          <circle cx="500" cy="146" r="4.5" fill="#ffffff" />
+          <circle cx="500" cy="854" r="4.5" fill="#a1a1aa" />
+          <circle cx="146" cy="500" r="3.5" fill="#e4e4e7" />
+          <circle cx="854" cy="500" r="3.5" fill="#e4e4e7" />
+        </g>
+
+        <g class="ring-spin ring-binary-inner">
+          <text class="binary-text-inner">
+            <textPath href="#binaryPathInner" startOffset="0%">
+              10101100 01010011 11100010 00111010 01001101 10110010 01101110 10010101 01011100 10101100 01010011 11100010 00111010 01001101 10110010 01101110 10010101
+            </textPath>
+          </text>
+        </g>
+      </svg>
     </div>
-  </nav>
-</header>
-<!-- Add your site or app content here -->
-  <div class="hero-full-container background-image-container white-text-container" style="background-image: url('./assets/images/space.jpg')">
-    <div class="container">
-      <div class="row">
-        <div class="col-xs-12">
-          <div class="hero-full-wrapper">
-            <div class="text-content">
-              <h1>basobox,<br>
-                <span id="typed-strings">
-                  <span>I'm Nawafi Suren</span>
-                  <span>A Data Engineering & Analytics</span>
-                  <span>Working as a Freelancer</span>
-                </span>
-                <span id="typed"></span>
-              </h1>
-            </div>
-          </div>
-        </div>
+
+    <!-- Layer 3: Transparent Astronaut & Chair Foreground -->
+    <div class="chair-foreground-layer" aria-hidden="true">
+      <img
+        src="./assets/images/astronaut-chair-fg.webp"
+        alt=""
+        class="chair-astronaut-img"
+      />
+    </div>
+
+    <!-- Layer 4: Clean Hero Typography & Smooth Typewriter -->
+    <div class="hero-ui-layer">
+      <div class="basobox-hero-card">
+        <span class="basobox-hero-kicker">PORTFOLIO // SYSTEM ONLINE</span>
+        <h1 class="basobox-hero-title">
+          <span class="basobox-hero-greeting">Hello,</span>
+          <span id="typed-strings">
+            <span>I'm Nawafi Suren</span>
+            <span>A Data Engineering & Analytics</span>
+            <span>Working as a Freelancer</span>
+          </span>
+          <span class="basobox-typed-line">
+            <span id="typed">basobox</span><span class="basobox-cursor" aria-hidden="true"></span>
+          </span>
+        </h1>
+        <p class="basobox-hero-sub">
+          I want to make things that make a difference.
+          I’ve always sought out opportunities and challenges that are meaningful to me. Although my professional path has taken many twists and turns. I've never stopped engaging my passion to help others and solve problems.
+        </p>
       </div>
     </div>
-  </div>
+  </main>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function (event) {
-     type();
-     movingBackgroundImage();
-  });
-</script>
+  <script>
+    (function () {
+      // 1. Mobile MENU drawer toggle
+      var menuToggle = document.getElementById("basobox-menu-toggle");
+      var menuDrawer = document.getElementById("basobox-menu-drawer");
 
+      if (menuToggle && menuDrawer) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!isOpen));
+          menuDrawer.classList.toggle("is-open", !isOpen);
+        });
 
-<script type="text/javascript" src="./main.70a66962.js"></script></body>
+        // Close menu when clicking outside
+        document.addEventListener("click", function (e) {
+          if (!menuDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuDrawer.classList.remove("is-open");
+          }
+        });
+      }
 
+      // 2. Smooth Typewriter for "I'm Basobox" / "Digital Designer" / "Working as a Freelance"
+      var typedEl = document.getElementById("typed");
+      var stringNodes = document.querySelectorAll("#typed-strings span");
+      var phrases = Array.prototype.map.call(stringNodes, function (el) {
+        return el.textContent.trim();
+      });
+
+      if (typedEl && phrases.length > 0) {
+        var phraseIndex = 0;
+        var charIndex = phrases[0].length;
+        var isDeleting = false;
+
+        function tickTypewriter() {
+          var current = phrases[phraseIndex];
+
+          if (isDeleting) {
+            charIndex--;
+            typedEl.textContent = current.substring(0, charIndex);
+          } else {
+            charIndex++;
+            typedEl.textContent = current.substring(0, charIndex);
+          }
+
+          var delay = isDeleting ? 42 : 85;
+
+          if (!isDeleting && charIndex === current.length) {
+            delay = 2000;
+            isDeleting = true;
+          } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            delay = 380;
+          }
+
+          setTimeout(tickTypewriter, delay);
+        }
+
+        setTimeout(function () {
+          isDeleting = true;
+          tickTypewriter();
+        }, 2000);
+      }
+
+      // 3. Light / Dark Theme Toggle (persists in localStorage)
+      var themeBtn = document.getElementById("theme-toggle");
+      var rootHtml = document.documentElement;
+      var savedTheme = localStorage.getItem("basobox-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        rootHtml.setAttribute("data-theme", savedTheme);
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var currentTheme = rootHtml.getAttribute("data-theme") === "light" ? "dark" : "light";
+          rootHtml.setAttribute("data-theme", currentTheme);
+          localStorage.setItem("basobox-theme", currentTheme);
+        });
+      }
+    })();
+  </script>
+</body>
 </html>

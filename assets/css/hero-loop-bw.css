@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Basobox Hero Loop v3 B&W Add-On
+   Preserves 100% of original Basobox UI/UX typography, alignment, & borders,
+   adding only the monochrome rotating rings behind the astronaut chair.
+   ========================================================================== */
+
+.basobox-hero-bw {
+  position: relative;
+  overflow: hidden;
+  background-color: #000000 !important;
+  background-image: radial-gradient(circle at 50% 52%, #141416 0%, #050506 58%, #000000 100%) !important;
+}
+
+/* Layer 1: Monochrome Space & Twinkling Stars (z-index: 1) */
+.basobox-hero-bw .hero-space-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.08) 0%, transparent 52%);
+  pointer-events: none;
+}
+
+.basobox-hero-bw .hero-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 16%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 26% 22%, rgba(212, 212, 216, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 42% 11%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 64% 19%, rgba(228, 228, 231, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 81% 14%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 90% 26%, rgba(161, 161, 170, 0.65), transparent),
+    radial-gradient(1px 1px at 19% 29%, rgba(255, 255, 255, 0.55), transparent);
+  animation: basoboxTwinklePulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Layer 2: Rotating Monochrome Rings Positioned BEHIND the Chair (z-index: 2) */
+.basobox-hero-bw .rings-behind-chair {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86vw, 760px);
+  height: min(86vw, 760px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.basobox-hero-bw .hero-rings-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.basobox-hero-bw .ring-spin {
+  transform-origin: 500px 500px;
+  will-change: transform;
+}
+
+.basobox-hero-bw .ring-line-1 {
+  animation: basoboxSpinCW 54s linear infinite;
+}
+
+.basobox-hero-bw .ring-binary-outer {
+  animation: basoboxSpinCCW 38s linear infinite;
+}
+
+.basobox-hero-bw .ring-line-2 {
+  animation: basoboxSpinCW 32s linear infinite;
+}
+
+.basobox-hero-bw .ring-binary-inner {
+  animation: basoboxSpinCCW 26s linear infinite;
+}
+
+.basobox-hero-bw .binary-text-outer {
+  fill: #ffffff;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 3.2px;
+  opacity: 0.82;
+}
+
+.basobox-hero-bw .binary-text-inner {
+  fill: #a1a1aa;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  opacity: 0.76;
+}
+
+/* Layer 3: Astronaut & Chair Foreground IN FRONT of Rings (z-index: 3) */
+.basobox-hero-bw .chair-foreground-layer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 1360px);
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.basobox-hero-bw .chair-astronaut-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%) contrast(1.06) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.95));
+  animation: basoboxSubtleBreath 8s ease-in-out infinite alternate;
+}
+
+/* Layer 4: Original UI/UX Text Content Stays Above Artwork (z-index: 4) */
+.basobox-hero-bw .hero-ui-layer {
+  position: relative;
+  z-index: 4;
+}
+
+/* Keyframes */
+@keyframes basoboxSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes basoboxSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes basoboxSubtleBreath {
+  from { transform: scale(1); }
+  to { transform: scale(1.012); }
+}
+
+@keyframes basoboxTwinklePulse {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .basobox-hero-bw .ring-line-1,
+  .basobox-hero-bw .ring-binary-outer,
+  .basobox-hero-bw .ring-line-2,
+  .basobox-hero-bw .ring-binary-inner,
+  .basobox-hero-bw .chair-astronaut-img,
+  .basobox-hero-bw .hero-stars {
+    animation: none;
+  }
+}

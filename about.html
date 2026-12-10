@@ -1,74 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta content="IE=edge" http-equiv="X-UA-Compatible">
-  <meta content="width=device-width,initial-scale=1" name="viewport">
-  <meta content="description" name="description">
-  <meta name="google" content="notranslate" />
-  <meta content="Mashup templates have been developped by Orson.io team" name="author">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Basobox</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('basobox-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="icon" href="assets/basobox.ico">
+  <link rel="apple-touch-icon" href="assets/apple-icon-180x180.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="site-border-left"></div>
+  <div class="site-border-right"></div>
+  <div class="site-border-top"></div>
+  <div class="site-border-bottom"></div>
 
-  <!-- Disable tap highlight on IE -->
-  <meta name="msapplication-tap-highlight" content="no">
-  
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-icon-180x180.png">
-  <link href="./assets/basobox.ico" rel="icon">
-
-  <title>basobox</title>  
-
-<link href="./main.3f6952e4.css" rel="stylesheet"></head>
-
-<body class="">
-<div id="site-border-left"></div>
-<div id="site-border-right"></div>
-<div id="site-border-top"></div>
-<div id="site-border-bottom"></div>
- <!-- Add your content of header -->
-<header>
-  <nav class="navbar  navbar-fixed-top navbar-default">
-    <div class="container">
-        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">BASOBOX</a>
+      <div class="nav-actions">
+        <nav class="site-nav" data-nav-menu aria-label="Navigasi Utama">
+          <ul>
+            <li><a href="index.html">01 : Home</a></li>
+            <li><a href="works.html">02 : Works</a></li>
+            <li><a href="about.html" class="active">03 : About</a></li>
+            <li><a href="contact.html">04 : Contact</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Ganti Tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
-
-      <div class="collapse navbar-collapse" id="navbar-collapse">
-        <ul class="nav navbar-nav ">
-          <li><a href="./index.html" title="">01 : Home</a></li>
-          <li><a href="./works.html" title="">02 : Works</a></li>
-          <li><a href="./about.html" title="">03 : About me</a></li>
-          <li><a href="./contact.html" title="">04 : Contact</a></li>
-          <li><a href="./components.html" title="">05 : Components</a></li>
-        </ul>
-
-
-      </div> 
+        <button type="button" class="nav-toggle-btn" data-nav-toggle aria-expanded="false" aria-label="Buka Navigasi">MENU</button>
+      </div>
     </div>
-  </nav>
-</header>
+  </header>
 
-<div class="section-container">
-    <div class="container">
-      <div class="row">
-        <div class="col-xs-12">
-          <div class="section-container-spacer text-center">
-            <h1 class="h2">03 : About me</h1>
-          </div>
-          
-          <div class="row">
-            <div class="col-md-10 col-md-offset-1">
-              <div class="row">
-                <div class="col-xs-12 col-md-6">
-                  
+  <main class="container">
+    <div class="section-title-wrap">
+      <h2 class="h2-lined">03 : About me</h2>
+    </div>
+
+    <section class="about-layout">
+      <div class="about-content">
+
 
                       <p>
                         It has never been an easy question for me to answer:
                         <em>Who am I?</em>
                       </p>
-                  
+
                       <p>
                         Perhaps because I believe that people are constantly changing.
                         Our experiences shape us, our curiosity takes us in unexpected
@@ -77,23 +76,23 @@
                         Instead, I prefer to keep exploring, discovering what interests
                         me, and understanding what I am capable of.
                       </p>
-                  
+
                       <p>
                         For me, life is a continuous journey of learning, experimenting,
                         and building something meaningful.
                       </p>
-                  
+
                       <p>
                         My interest in technology has been part of that journey for a
                         long time. Over the years, I have become increasingly fascinated
                         by how technology can help us solve problems, automate processes,
                         and turn complex things into something useful.
                       </p>
-                  
+
                       <p>
                         Recently, my curiosity has led me deeper into the world of data.
                       </p>
-                  
+
                       <p>
                         I find it fascinating that behind every dataset, there may be
                         patterns, relationships, and stories waiting to be discovered.
@@ -102,12 +101,12 @@
                         is processed, and how it can be transformed into something
                         reliable and valuable.
                       </p>
-                  
+
                       <p>
                         That curiosity has brought me to Data Engineering, particularly
                         <strong>Data Pipelines and Automation</strong>.
                       </p>
-                  
+
                       <p>
                         I am currently developing my skills in Python, SQL, PostgreSQL,
                         data processing, and Linux-based environments. I enjoy learning
@@ -115,32 +114,32 @@
                         tools, solving technical problems, and understanding how
                         individual components work together.
                       </p>
-                  
+
                       <p>
                         I believe that learning something is only the beginning.
                         To truly understand it, I have to practice, make mistakes,
                         experiment, and build things myself.
                       </p>
-                  
+
                       <p>
                         This portfolio is a reflection of that journey. It contains
                         my learning projects, technical experiments, and practical
                         implementations as I continue developing my capabilities
                         in Data Engineering and Analytics.
                       </p>
-                  
+
                       <p>
                         I don't consider this portfolio a final destination.
                         It is a record of progress, curiosity, and continuous exploration.
                       </p>
-                  
+
                       <p class="about-highlight">
                         <strong>
                           I am still learning, still building, and still discovering
                           what comes next.
                         </strong>
                       </p>
-                  
+
                       <p class="about-contact">
                         If you are interested in my work, feel free to explore my projects
                         or connect with me on
@@ -150,54 +149,19 @@
                           LinkedIn
                         </a>.
                       </p>
-                                    
-                </div>
-                <div class="col-xs-12 col-md-6">
-                  <img src="./assets/images/ns.jpg" class="img-responsive" alt="">
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          
-       </div>
+
       </div>
-    </div>
-  </div>
 
-
-<footer class="footer-container text-center">
-  <div class="container">
-    <div class="row">
-      <div class="col-xs-12">
-        <p>© Artheziner | <a href="http://www.basobox.com/" title="The one step closer">basobox.com</a>/<a href="https://www.unsplash.com/" title="Beautiful Free Images">Unsplash</a></p>
-      
-<!--        <p>© UNTITLED | Website created with <a href="http://www.mashup-template.com/" title="Create website with free html template">Mashup Template</a>/<a href="https://www.unsplash.com/" title="Beautiful Free Images">Unsplash</a></p>
--->
+      <div class="about-portrait">
+        <img src="assets/images/ns.jpg" alt="Basobox Portrait">
       </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; BASOBOX | Minimalist Static Architecture</p>
     </div>
-  </div>
-</footer>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function (event) {
-     navActivePage();
-  });
-</script>
-
-<!-- Google Analytics: change UA-XXXXX-X to be your site's ID 
-
-<script>
-  (function (i, s, o, g, r, a, m) {
-    i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
-      (i[r].q = i[r].q || []).push(arguments)
-    }, i[r].l = 1 * new Date(); a = s.createElement(o),
-      m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
-  })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-  ga('create', 'UA-XXXXX-X', 'auto');
-  ga('send', 'pageview');
-</script>
-
---> <script type="text/javascript" src="./main.70a66962.js"></script></body>
-
+  </footer>
+</body>
 </html>
