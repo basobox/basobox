@@ -1,8 +1,37 @@
-# Basobox — Minimal JS + Light/Dark Mode (Sun/Moon)
+# Basobox V3 — HTML/CSS-first
 
-Versi ringan dari template Mashup/Univers untuk **Basobox** yang mempertahankan UI/UX asli sekaligus menambahkan tombol pengalih tema **Light / Dark Mode** dengan ikon **Sun / Moon** (SVG inline tanpa pustaka ikon eksternal).
+A lightweight static engineering portfolio and Markdown knowledge base.
 
-## Fitur Utama
-- **Light / Dark Mode Otomatis & Manual**: Mendeteksi preferensi sistem operasi (`prefers-color-scheme`), menyimpan pilihan di `localStorage`, dan mencegah kedipan layar putih (*anti-flash*) saat memuat halaman.
-- **Ikon SVG Sun / Moon Inline**: Menggunakan tombol kotak bergaya Univers di pojok kanan header tanpa memuat FontAwesome atau pustaka ikon lain.
-- **UI/UX Univers Terjaga**: Bingkai 4 sisi adaptif (hitam saat Light, putih saat Dark), garis judul bagian, kartu menumpuk (*overlapping card*), serta transisi hover gambar *grayscale*-ke-warna.
+## Stack
+
+- HTML5 for semantic structure and pages
+- Custom CSS for responsive layout and light/dark themes
+- Vanilla JavaScript for navigation, theme switching, and note discovery
+- Markdown files for Lab Notes
+- Marked + DOMPurify (pinned CDN versions) for browser-side Markdown rendering
+- GitHub Pages for static hosting
+
+No Jekyll, Astro, Node.js build, or Ruby runtime is required.
+
+## Local preview
+
+The site uses `fetch()` to load JSON and Markdown files. Do not open `index.html` with `file://`. Run a local static server from the repository root:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open http://127.0.0.1:8000.
+
+## Add a Lab Note
+
+1. Create `content/notes/your-note-slug.md`.
+2. Add its metadata to `data/notes.json` with a unique slug, title, ISO date, description, and tags.
+3. Open `notes.html`; the index and search read metadata from JSON.
+4. The article page loads the matching Markdown file at `note.html?slug=your-note-slug`.
+
+Supports headings, lists, links, tables, blockquotes, and fenced code blocks. The renderer is loaded from pinned CDN URLs; internet access is required to render an article. For offline use, vendor the pinned Marked and DOMPurify distributions under `assets/js/vendor/` and update script paths.
+
+## Project status policy
+
+Use PLANNED, IN PROGRESS, and COMPLETED accurately. Do not present planned work as completed.

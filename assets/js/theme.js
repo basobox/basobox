@@ -1,0 +1,1 @@
+(() => { const saved=localStorage.getItem('basobox-theme'); const dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches; document.documentElement.dataset.theme=saved||(dark?'dark':'light'); })();

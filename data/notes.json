@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "sql-indexing",
+    "title": "Understanding SQL Indexing",
+    "date": "2026-12-13",
+    "description": "A practical introduction to indexes, read performance, and write overhead.",
+    "tags": ["SQL", "PostgreSQL", "Database"]
+  }
+]
