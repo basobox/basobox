@@ -1,0 +1,109 @@
+theme: jekyll-theme-chirpy
+lang: en
+timezone: Asia/Jakarta
+title: BASOBOX
+tagline: Data Engineering · Pipeline & Automation · AI-Native Infrastructure
+description: >-
+  Basobox is an independent engineering lab exploring data engineering,
+  data pipelines, database systems, workflow automation, and AI-native infrastructure.
+url: "https://www.basobox.com"
+baseurl: ""
+github:
+  username: basobox
+social:
+  name: Wafi
+  links:
+    - https://github.com/basobox
+theme_mode:
+avatar:
+social_preview_image:
+toc: true
+paginate: 10
+actions:
+  edit_post:
+    enabled: true
+    url: "https://github.com/basobox/basobox/edit/basobox-v2"
+    static_url: false
+comments:
+  provider:
+analytics:
+  google: { id: }
+  goatcounter: { id: }
+  umami: { id: , domain: }
+  matomo: { id: , domain: }
+  cloudflare: { id: }
+  fathom: { id: }
+pageviews:
+  provider:
+webmaster_verifications:
+  google:
+  bing:
+  alexa:
+  yandex:
+  baidu:
+  facebook:
+assets:
+  self_host:
+    enabled:
+    env:
+pwa:
+  enabled: true
+  cache:
+    enabled: true
+    deny_paths: []
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span: { line_numbers: false }
+    block: { line_numbers: true, start_line: 1 }
+collections:
+  tabs:
+    output: true
+    sort_by: order
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: false
+      toc: true
+      permalink: /posts/:title/
+  - scope:
+      path: _drafts
+    values:
+      comments: false
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+sass:
+  style: compressed
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore:
+    envs: [development]
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - purgecss.js
+  - "*.config.js"
+  - "package*.json"
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts: { category: category, tag: tag }
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/

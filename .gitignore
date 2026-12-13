@@ -1,0 +1,19 @@
+# Bundler
+.bundle
+vendor
+Gemfile.lock
+
+# Jekyll
+.jekyll-cache
+.jekyll-metadata
+_site
+
+# Node and generated assets
+node_modules
+package-lock.json
+assets/js/dist
+
+# IDE and OS
+.idea
+.DS_Store
+Thumbs.db
